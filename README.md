@@ -1,0 +1,91 @@
+# qra-osm — Maidenhead locator → DXCC entity
+
+Which DXCC entity (or entities) does a 6-character Maidenhead locator square belong to?
+This repository answers that for the whole world, for all **340 current DXCC entities**,
+from OpenStreetMap boundaries clipped to the coastline.
+
+| File | What it is |
+|---|---|
+| `data/qra_osm.bin` | world raster, run-length coded, **434 KB** — the fast lookup |
+| `data/qra_osm.dat` | the same, one text line per DXCC (locator ranges), 832 KB |
+| `data/dxcc_names.tsv` | DXCC code → entity name |
+| `lists/<dxcc>.txt` | the source lists: every 6-character cell of the entity, one per line |
+| `php/QraOsmLookup.php` | reader for `qra_osm.bin` (PHP 7.4+) |
+| `python/qra_osm.py` | reader for `qra_osm.bin` (Python 3, no dependencies) |
+
+Numbers: 6,478,670 land cells, 6,529,717 cell–entity memberships,
+844 different entity combinations (border cells belong to every entity they touch).
+
+## Usage
+
+```python
+from qra_osm import QraOsm
+q = QraOsm('data/qra_osm.bin')
+q.lookup('JN97KM')   # [239]       Hungary
+q.lookup('KP00NH')   # [5, 224]    border cell: Aland Is. + Finland
+q.lookup('JN18EU')   # [227]       France
+q.lookup('IN50AA')   # []          sea
+```
+
+```php
+require 'php/QraOsmLookup.php';
+$q = new QraOsm\QraOsmLookup('data/qra_osm.bin');
+$q->lookup('JN97KM');                            // [239]
+QraOsm\QraOsmLookup::inEntity('JN97KM', '239');  // true
+```
+
+8- and 10-character locators work too; the first 6 characters count.
+An empty result means sea, or a cell without any DXCC land.
+
+## How the lists were made
+
+1. **Borders**: OpenStreetMap administrative boundary relations (countries, and for the DXCC entities that
+   are parts of a country — islands, regions, Asiatic / European Russia, … — the relations of those parts).
+2. **Coastline**: the borders are clipped with the OSM land polygons (osmdata.openstreetmap.de), so a cell
+   of open sea inside a territorial-water border does not count.
+3. **Cells**: a 6-character cell (2.5′ × 5′) belongs to an entity when any of 64 × 64 sample points of the
+   cell lies on its land. Separate DXCC entities inside a country (e.g. Corsica, Sardinia, Hong Kong) are
+   taken out of the parent; their border cells belong to both.
+
+## qra_osm.bin format
+
+Little endian. The world is 4320 × 4320 cells; `x` = column (longitude), `y` = row (latitude):
+
+```
+x = (L0-'A')*240 + D2*24 + (L4-'A')        locator L0 L1 D2 D3 L4 L5
+y = (L1-'A')*240 + D3*24 + (L5-'A')
+```
+
+```
+0   'QRA6RLE1'                      8 bytes
+8   uint32 rows (4320), uint32 combos, uint32 combo_offset, uint32 rows_offset
+24  uint32 row_start[rows + 1]      relative to rows_offset
+rows_offset:  per row: varint nruns, then nruns × (varint skip, varint len, varint combo)
+              skip = empty cells before the run, counted from the end of the previous run
+combo_offset: per combo id 1..combos: varint n, n × varint dxcc
+```
+
+Varints are LEB128 (7 bits per byte, high bit = more). A lookup reads one `row_start` pair and one row.
+
+## qra_osm.dat format
+
+One line per DXCC (`#` = comment):
+
+```
+<dxcc>:[<block>, <block>, ...]
+```
+
+A block is a 4-character square (`JN86`: the whole square), a range of whole squares (`JN86-JN89`),
+a 6-character cell (`JN97XA`), or a square with its subsquares listed: `JN97[{MA-MX;NA-NF}]` —
+ranges of the last two letters, separated by `;`.
+
+## License
+
+* **Data** (`data/`, `lists/`): derived from OpenStreetMap, © OpenStreetMap contributors, available under the
+  [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). If you use it, credit
+  “© OpenStreetMap contributors”; a modified database you publish must stay under the ODbL.
+* **Code** (`php/`, `python/`): MIT, see `LICENSE`.
+
+DXCC entity numbers are those of the ARRL DXCC list.
+
+Made by HA8TKS.
