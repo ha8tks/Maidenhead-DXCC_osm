@@ -1,4 +1,6 @@
-# qra-osm — Maidenhead locator → DXCC entity
+# Maidenhead-DXCC_osm — Maidenhead locator → DXCC entity
+
+(Formerly `qra-osm`; the old address redirects here.)
 
 Which DXCC entity (or entities) does a 6-character Maidenhead locator square belong to?
 This repository answers that for the whole world, for all **340 current DXCC entities**,
@@ -8,10 +10,13 @@ from OpenStreetMap boundaries clipped to the coastline.
 |---|---|
 | `data/qra_osm.bin` | world raster, run-length coded, **434 KB** — the fast lookup |
 | `data/qra_osm.dat` | the same, one text line per DXCC (locator ranges), 832 KB |
-| `data/dxcc_names.tsv` | DXCC code → entity name |
+| `data/dxcc_names.tsv`, `data/dxcc_names.json` | DXCC code → entity name |
 | `lists/<dxcc>.txt` | the source lists: every 6-character cell of the entity, one per line |
 | `php/QraOsmLookup.php` | reader for `qra_osm.bin` (PHP 7.4+) |
+| `php/lookup.php` | demo page / JSON service over the reader |
 | `python/qra_osm.py` | reader for `qra_osm.bin` (Python 3, no dependencies) |
+| `js/qra6rle.js` | reader for the browser / Node.js |
+| `demo/index.html` | demo page (HTML + JavaScript, no server code) |
 
 Numbers: 6,478,670 land cells, 6,529,717 cell–entity memberships,
 844 different entity combinations (border cells belong to every entity they touch).
@@ -32,6 +37,11 @@ require 'php/QraOsmLookup.php';
 $q = new QraOsm\QraOsmLookup('data/qra_osm.bin');
 $q->lookup('JN97KM');                            // [239]
 QraOsm\QraOsmLookup::inEntity('JN97KM', '239');  // true
+```
+
+```js
+const q = await Qra6Rle.load('data/qra_osm.bin');
+q.lookup('JN97KM');   // [239]
 ```
 
 8- and 10-character locators work too; the first 6 characters count.
@@ -84,8 +94,15 @@ ranges of the last two letters, separated by `;`.
 * **Data** (`data/`, `lists/`): derived from OpenStreetMap, © OpenStreetMap contributors, available under the
   [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). If you use it, credit
   “© OpenStreetMap contributors”; a modified database you publish must stay under the ODbL.
-* **Code** (`php/`, `python/`): MIT, see `LICENSE`.
+* **Code** (`php/`, `python/`, `js/`, `demo/`): MIT, see `LICENSE`.
 
 DXCC entity numbers are those of the ARRL DXCC list.
+
+## Related
+
+* [Maidenhead-DXCC_osm](https://github.com/ha8tks/Maidenhead-DXCC_osm) — locator → DXCC entity
+* [Maidenhead-CQ_osm](https://github.com/ha8tks/Maidenhead-CQ_osm) — locator → CQ zone
+* [Maidenhead-ITU_osm](https://github.com/ha8tks/Maidenhead-ITU_osm) — locator → ITU zone
+* [Maidenhead_DXCC_CQ_ITU](https://github.com/ha8tks/Maidenhead_DXCC_CQ_ITU) — one demo page for all three
 
 Made by HA8TKS.
