@@ -1,5 +1,7 @@
 # Maidenhead-DXCC_osm — Maidenhead locator → DXCC entity
 
+**Live demo:** <https://ha8tks.github.io/Maidenhead-DXCC_osm/demo/>
+
 (Formerly `qra-osm`; the old address redirects here.)
 
 Which DXCC entity (or entities) does a 6-character Maidenhead locator square belong to?
