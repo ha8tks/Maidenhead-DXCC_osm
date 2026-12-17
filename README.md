@@ -51,6 +51,29 @@ q.lookup('JN97KM');   // [239]
 overlaps. 8- and 10-character locators: the first 6 characters count.
 An empty result means sea, or a cell without any DXCC land.
 
+### Reading the .dat file instead
+
+The same answers come from the text file `data/qra_osm.dat` (readers: `python/qra_dat.py`, `php/QraDat.php`,
+`js/qradat.js`, identical in every repository). The file is read once (0.1–0.2 s) into rectangles of cells;
+a lookup then takes a few microseconds. The `.bin` readers are faster to open and need less memory.
+
+```python
+from qra_dat import QraDat
+q = QraDat('data/qra_osm.dat')
+q.lookup('JN97KM')   # [239]
+```
+
+```php
+require 'php/QraDat.php';
+$q = new QraDat('data/qra_osm.dat');
+$q->lookup('JN97KM');
+```
+
+```js
+const q = await QraDat.load('data/qra_osm.dat');
+q.lookup('JN97KM');
+```
+
 ## How the lists were made
 
 1. **Borders**: OpenStreetMap administrative boundary relations (countries, and for the DXCC entities that
