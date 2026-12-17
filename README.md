@@ -11,7 +11,7 @@ from OpenStreetMap boundaries clipped to the coastline.
 | File | What it is |
 |---|---|
 | `data/qra_osm.bin` | world raster, run-length coded, **434 KB** — the fast lookup |
-| `data/qra_osm.dat` | the same, one text line per DXCC (locator ranges), 453 KB |
+| `data/qra_osm.dat` | the same, one text line per DXCC (locator rectangles), 450 KB |
 | `data/dxcc_names.tsv`, `data/dxcc_names.json` | DXCC code → entity name |
 | `lists/<dxcc>.txt` | the source lists: every 6-character cell of the entity, one per line |
 | `php/QraOsmLookup.php` | reader for `qra_osm.bin` (PHP 7.4+) |
@@ -91,14 +91,13 @@ One line per DXCC (`#` = comment):
 
 A block is one of:
 
-* `JN86` — a whole 4-character square; `JN97XA` — one 6-character cell;
-* `JN86-JN89` — whole squares, counted as numbers: JN86, JN87, JN88, JN89. A run may go on into the next column:
-  `CO71-CO99` = CO71…CO79, CO80…CO89, CO90…CO99; a whole 2-character field is `AA00-AA99`;
-* `JN97[{AA-QX;RB-RX}]` — a square with its cells listed, separated by `;`: a single cell (`QX`) or the rectangle
-  between two cells (`AA-QX` = columns A…Q, rows A…X; first letter: longitude, second: latitude);
-* `JN86-JN89[{…}]` — the same cells in every square of the run.
+* `NP` — a whole 2-character field; `JN86` — a whole 4-character square; `JN97XA` — one 6-character cell;
+* `AA-RA`, `JN26-JN59` — a **rectangle** of whole fields / whole squares between its south-west and north-east
+  corner (first character: longitude, second: latitude): `JN26-JN59` = JN26..JN29, JN36..JN39, JN46..JN49, JN56..JN59;
+* `JN97[{AA-QX;RB-RX}]` — a square with its cells listed, as rectangles of the last two letters in the same way
+  (`AA-QX` = columns A..Q, rows A..X), separated by `;`.
 
-A cell on a border is listed in the line of every code it belongs to. (The same format as the classic `qra.dat`.)
+A cell on a border is listed in the line of every code it belongs to.
 
 ## License
 
