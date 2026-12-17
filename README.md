@@ -13,7 +13,6 @@ from OpenStreetMap boundaries clipped to the coastline.
 | `data/qra_osm.bin` | world raster, run-length coded and compressed, **141 KB** — the fast lookup |
 | `data/qra_osm.dat` | the same, one text line per DXCC (locator rectangles), 450 KB |
 | `data/dxcc_names.tsv`, `data/dxcc_names.json` | DXCC code → entity name |
-| `lists/<dxcc>.txt` | the source lists: every 6-character cell of the entity, one per line |
 | `php/QraOsmLookup.php` | reader for `qra_osm.bin` (PHP 7.4+) |
 | `php/lookup.php` | demo page / JSON service over the reader |
 | `python/qra_osm.py` | reader for `qra_osm.bin` (Python 3, no dependencies) |
@@ -136,7 +135,7 @@ A cell on a border is listed in the line of every code it belongs to.
 
 ## License
 
-* **Data** (`data/`, `lists/`): derived from OpenStreetMap, © OpenStreetMap contributors, available under the
+* **Data** (`data/`): derived from OpenStreetMap, © OpenStreetMap contributors, available under the
   [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). If you use it, credit
   “© OpenStreetMap contributors”; a modified database you publish must stay under the ODbL.
 * **Code** (`php/`, `python/`, `js/`, `demo/`): MIT, see `LICENSE`.
