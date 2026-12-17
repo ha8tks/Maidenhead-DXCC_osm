@@ -17,6 +17,7 @@ from OpenStreetMap boundaries clipped to the coastline.
 | `php/lookup.php` | demo page / JSON service over the reader |
 | `python/qra_osm.py` | reader for `qra_osm.bin` (Python 3, no dependencies) |
 | `js/qra6rle.js` | reader for the browser / Node.js |
+| `python/qra_dat.py`, `php/QraDat.php`, `js/qradat.js` | readers for the `.dat` file (Python, PHP, JavaScript) |
 | `demo/index.html` | demo page (HTML + JavaScript, no server code) |
 
 Numbers: 6,478,670 land cells, 6,529,717 cell–entity memberships,
