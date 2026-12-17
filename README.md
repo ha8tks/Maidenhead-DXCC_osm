@@ -83,6 +83,8 @@ q.lookup('JN97KM');
 3. **Cells**: a 6-character cell (2.5′ × 5′) belongs to an entity when any of 64 × 64 sample points of the
    cell lies on its land. Separate DXCC entities inside a country (e.g. Corsica, Sardinia, Hong Kong) are
    taken out of the parent; their border cells belong to both.
+4. **Scarborough Reef (506)**: OpenStreetMap has no land there (only rocks); the outline of the reef
+   (OSM `natural=reef`, the lagoon included) is used instead.
 
 ## qra_osm.bin format
 
