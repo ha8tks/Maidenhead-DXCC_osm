@@ -150,6 +150,7 @@ DXCC entity numbers are those of the ARRL DXCC list.
 * [Maidenhead-DXCC_osm](https://github.com/ha8tks/Maidenhead-DXCC_osm) — locator → DXCC entity
 * [Maidenhead-CQ_osm](https://github.com/ha8tks/Maidenhead-CQ_osm) — locator → CQ zone
 * [Maidenhead-ITU_osm](https://github.com/ha8tks/Maidenhead-ITU_osm) — locator → ITU zone
-* [Maidenhead_DXCC_CQ_ITU](https://github.com/ha8tks/Maidenhead_DXCC_CQ_ITU) — one demo page for all three
+* [Maidenhead_DXCC_CQ_ITU_6char](https://github.com/ha8tks/Maidenhead_DXCC_CQ_ITU_6char) — one demo page for all three
+* [Maidenhead_DXCC_CQ_ITU_10char](https://github.com/ha8tks/Maidenhead_DXCC_CQ_ITU_10char) — the same for 8- and 10-character locators
 
 Made by HA8TKS.
